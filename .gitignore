@@ -1,0 +1,14 @@
+# dependencies / build output
+node_modules/
+dist/
+target/
+
+# secrets and local config (copy .env.example instead)
+.env
+*.local
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.log

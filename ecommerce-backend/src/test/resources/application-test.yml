@@ -1,0 +1,21 @@
+# Integration tests run against REAL PostgreSQL and Redis, but a separate database and Redis db index
+# so a test run can never touch development data. Start them with `docker compose up -d` (see README).
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/tech_market_test}
+    username: ${TEST_DB_USER:tech_market_app}
+    password: ${TEST_DB_PASSWORD:${DB_PASSWORD:}}
+  flyway:
+    clean-disabled: false
+  data:
+    redis:
+      host: ${TEST_REDIS_HOST:localhost}
+      database: 1
+
+app:
+  jwt:
+    secret: test-secret-test-secret-test-secret-123456
+  admin:
+    password: ""
+  stripe:
+    secret-key: ""

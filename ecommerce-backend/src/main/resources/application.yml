@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: techmarket-shop
+  config:
+    # Optional local .env file (KEY=value lines). Real environment variables win over it.
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tech_market}
+    username: ${DB_USER:tech_market_app}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: ${REDIS_DB:0}
+  cache:
+    type: redis
+  jackson:
+    default-property-inclusion: non_null
+  autoconfigure:
+    # Auth is JWT only; this silences the "generated security password" startup warning.
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+
+server:
+  port: ${PORT:5001}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  currency: ${APP_CURRENCY:eur}
+  tax-rate: 0.15
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-days: 30
+  admin:
+    email: ${ADMIN_EMAIL:admin@techmarket.com}
+    password: ${ADMIN_PASSWORD:}
+  cart:
+    user-ttl-days: 30
+    guest-ttl-days: 7
+  cache:
+    ttl-minutes: 10
+  stripe:
+    # Test mode only: the app refuses to start with anything but an sk_test_ key.
+    secret-key: ${STRIPE_SECRET_KEY:}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+    checkout-minutes: 30
